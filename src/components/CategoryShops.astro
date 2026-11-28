@@ -1,0 +1,15 @@
+---
+import { categories, categoryUrl } from '../lib/categories';
+---
+
+<ul class="shop-grid">
+  {categories.map(category => (
+    <li>
+      <a class="shop-link" href={categoryUrl(category)}
+        style={`--shop-accent: ${category.accent}; --shop-tint: ${category.tint}`}>
+        <strong>{category.name}</strong>
+        <span>{category.summary}</span>
+      </a>
+    </li>
+  ))}
+</ul>

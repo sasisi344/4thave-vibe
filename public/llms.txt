@@ -1,0 +1,18 @@
+# 4thave
+
+> 4番街の雑記帖。日々の疑問や、季節・人生の節目に出会う問いを、さししの調査やレポートで掘り下げる雑記ブログです。
+
+## カテゴリ
+
+- [ブログSEO](https://4thavenue.info/categories/blog-seo/) — ブログ運営と検索改善、運営サイトごとの記録。
+- [AI活用](https://4thavenue.info/categories/ai/) — 日常や仕事にAIを使った記録。
+- [SNS・メディア](https://4thavenue.info/categories/social-media/) — 情報の届け方と受け取り方。
+- [暮らしと人間関係](https://4thavenue.info/categories/life/) — 住まいと身近な人とのこと。
+- [科学・技術のしくみ](https://4thavenue.info/categories/science-tech/) — 身近な科学と技術の仕組み。
+- [文化・ことば](https://4thavenue.info/categories/culture-language/) — 言葉や習慣の背景。
+
+## 案内
+
+- [記事一覧](https://4thavenue.info/notes/)
+- [4thaveについて](https://4thavenue.info/about/)
+- [プライバシーポリシー](https://4thavenue.info/privacy-policy/)

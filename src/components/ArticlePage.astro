@@ -1,0 +1,88 @@
+---
+import { render } from 'astro:content';
+import Layout from '../layouts/Layout.astro';
+import { articleUrl, formatDate, getArticles, tagUrl, type Article } from '../lib/articles';
+import { categoryUrl, findCategory } from '../lib/categories';
+
+interface Props { entry: Article }
+const { entry } = Astro.props;
+const { data } = entry;
+const { Content, headings } = await render(entry);
+const sections = headings.filter(heading => heading.depth === 2 || heading.depth === 3);
+const category = findCategory(data.category);
+const href = articleUrl(entry);
+const url = new URL(href, Astro.site).href;
+const breadcrumb = [
+  { name: 'ホーム', item: new URL('/', Astro.site).href },
+  category
+    ? { name: category.name, item: new URL(categoryUrl(category), Astro.site).href }
+    : { name: '記事一覧', item: new URL('/notes/', Astro.site).href },
+  { name: data.title, item: url },
+];
+const related = category ? (await getArticles()).filter(article =>
+  article.data.category === category.name && articleUrl(article) !== href).slice(0, 3) : [];
+const metadata = [
+  {
+    '@context': 'https://schema.org', '@type': 'BlogPosting',
+    headline: data.title, description: data.description, url,
+    datePublished: data.publishDate?.toISOString(),
+    author: { '@type': 'Person', name: 'さしし', url: new URL('/about/', Astro.site).href },
+    publisher: { '@type': 'Organization', name: '4thave', url: Astro.site?.href },
+  },
+  {
+    '@context': 'https://schema.org', '@type': 'BreadcrumbList',
+    itemListElement: breadcrumb.map((item, index) => ({
+      '@type': 'ListItem', position: index + 1, ...item,
+    })),
+  },
+];
+const jsonLd = JSON.stringify(metadata).replaceAll('<', '\\u003c');
+---
+
+<Layout title={data.title} description={data.description} article canonical={href}
+  relatedAnchor={related.length > 0 ? '#related-articles' : undefined}>
+  <script slot="head" type="application/ld+json" set:html={jsonLd} />
+  <div class="reading-page" style={category && `--shop-accent: ${category.accent}; --shop-tint: ${category.tint}`}>
+    <article class="reading-sheet">
+      <nav class="breadcrumbs" aria-label="パンくず">
+        <a href="/">ホーム</a><span aria-hidden="true">›</span>
+        {category ? <a href={categoryUrl(category)}>{category.name}</a> : <a href="/notes/">記事一覧</a>}
+        <span aria-hidden="true">›</span><span aria-current="page">記事</span>
+      </nav>
+      <header class="reading-header">
+        <h1>{data.title}</h1>
+        <p class="byline">
+          <a href="/about/">さしし</a>
+          {data.publishDate && <time datetime={data.publishDate.toISOString()}>{formatDate(data.publishDate)}</time>}
+        </p>
+        {data.description && <p class="article-lead">{data.description}</p>}
+        {entry.collection === 'blogs' && <p><a class="primary-link" href={entry.data.url}>運営サイトを開く</a></p>}
+      </header>
+      {sections.length >= 2 && (
+        <nav class="reading-toc" aria-label="目次">
+          <h2>目次</h2>
+          <ol>
+            {sections.map(section => <li><a href={`#${section.slug}`}>{section.text}</a></li>)}
+          </ol>
+        </nav>
+      )}
+      <div class="reading-body"><Content /></div>
+      <footer class="reading-end">
+        {data.tags.length > 0 && (
+          <ul class="article-tags" aria-label="記事タグ">
+            {data.tags.map(tag => <li><a href={tagUrl(tag)}>#{tag}</a></li>)}
+          </ul>
+        )}
+        {category && related.length > 0 && (
+          <section class="reading-related" id="related-articles">
+            <h2>{category.name}の関連記事</h2>
+            <ul>
+              {related.map(article => <li><a href={articleUrl(article)}>{article.data.title}</a></li>)}
+            </ul>
+            <a href={categoryUrl(category)}>{category.name}の記事一覧</a>
+          </section>
+        )}
+      </footer>
+    </article>
+  </div>
+</Layout>

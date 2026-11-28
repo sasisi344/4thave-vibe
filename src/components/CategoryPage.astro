@@ -1,0 +1,45 @@
+---
+import Layout from '../layouts/Layout.astro';
+import ArticleList from './ArticleList.astro';
+import { getArticles } from '../lib/articles';
+import { categoryUrl, type Category } from '../lib/categories';
+
+interface Props { category: Category }
+const { category } = Astro.props;
+const covers = import.meta.glob<string>('../assets/images/category-covers/*.webp', {
+  eager: true,
+  import: 'default',
+  query: '?url',
+});
+const cover = covers[`../assets/images/category-covers/${category.slug}.webp`];
+const articles = (await getArticles()).filter(article => article.data.category === category.name);
+const showProjects = category.slug === 'blog-seo';
+---
+
+<Layout title={category.name} description={category.summary} canonical={categoryUrl(category)}>
+  <div style={`--shop-accent: ${category.accent}; --shop-tint: ${category.tint}`}>
+    <header class:list={['category-header', { 'category-header--illustrated': cover }]}
+      style={cover ? `--category-cover: url("${cover}")` : undefined}>
+      <div class="site-width">
+        <nav class="breadcrumbs" aria-label="パンくず">
+          <a href="/">ホーム</a><span aria-hidden="true">›</span><a href="/categories/">カテゴリ</a>
+          <span aria-hidden="true">›</span><span aria-current="page">{category.name}</span>
+        </nav>
+        <h1>{category.name}</h1>
+        <p>{category.summary}</p>
+      </div>
+    </header>
+    <div class="site-width section-space">
+      {showProjects && (
+        <section class="category-shelf">
+          <h2>運営サイト</h2>
+          <ArticleList articles={articles.filter(article => article.collection === 'blogs')} showCategory={false} />
+        </section>
+      )}
+      <section class="category-shelf">
+        <h2>記事</h2>
+        <ArticleList articles={showProjects ? articles.filter(article => article.collection === 'notes') : articles} showCategory={false} />
+      </section>
+    </div>
+  </div>
+</Layout>

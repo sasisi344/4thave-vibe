@@ -1,5 +1,8 @@
 import { defineCollection, z } from 'astro:content';
 import { glob } from 'astro/loaders';
+import { categories } from './lib/categories';
+
+const [firstCategory, ...otherCategories] = categories;
 
 const blogs = defineCollection({
 	loader: glob({ pattern: '**/[^_]*.{md,mdx}', base: "./src/content/blogs" }),
@@ -19,7 +22,16 @@ const notes = defineCollection({
 	schema: z.object({
 		title: z.string(),
 		publishDate: z.date(),
-		category: z.enum(['Diary', 'Tech', 'Local', 'Knowledge', 'Jurnal']),
+		category: z.enum([
+			firstCategory.name,
+			...otherCategories.map(category => category.name),
+			// Keep legacy labels valid for older drafts and tooling.
+			'Diary',
+			'Tech',
+			'Local',
+			'Knowledge',
+			'Jurnal',
+		]),
 		description: z.string().optional(),
 		tags: z.array(z.string()).default([]),
 	}),

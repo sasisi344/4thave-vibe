@@ -1,0 +1,30 @@
+---
+import { articleUrl, formatDate, type Article } from '../lib/articles';
+import { findCategory } from '../lib/categories';
+
+interface Props {
+  articles: Article[];
+  showCategory?: boolean;
+}
+
+const { articles, showCategory = true } = Astro.props;
+---
+
+{articles.length ? (
+  <ul class="article-list">
+    {articles.map(article => {
+      const category = findCategory(article.data.category);
+      const date = article.data.publishDate;
+      return (
+        <li>
+          <div class="article-meta">
+            {showCategory && category && <span style={`--shop-accent: ${category.accent}`}>{category.name}</span>}
+            {date && <time datetime={date.toISOString()}>{formatDate(date)}</time>}
+          </div>
+          <h3><a href={articleUrl(article)}>{article.data.title}</a></h3>
+          {article.data.description && <p>{article.data.description}</p>}
+        </li>
+      );
+    })}
+  </ul>
+) : <p class="quiet">まだ記事はありません。</p>}

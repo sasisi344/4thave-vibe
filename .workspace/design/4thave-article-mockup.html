@@ -1,0 +1,151 @@
+<div id="fourthave-article-mockup" lang="ja">
+  <header class="fa-masthead">
+    <a class="fa-logo" href="https://4thavenue.info/" target="_blank" rel="noopener noreferrer">4thave<span>.</span></a>
+    <a href="#fa-related">関連記事 <span aria-hidden="true">↓</span></a>
+  </header>
+
+  <main class="fa-page">
+    <article class="fa-sheet">
+      <nav aria-label="パンくず" class="fa-breadcrumbs">
+        <a href="https://4thavenue.info/" target="_blank" rel="noopener noreferrer">ホーム</a>
+        <span aria-hidden="true">›</span>
+        <span class="fa-category">ブログSEO</span>
+        <span aria-hidden="true">›</span>
+        <span aria-current="page">記事</span>
+      </nav>
+
+      <header class="fa-article-head">
+        <h1>データ分析は『心拍数』を<br class="fa-desktop-break">聴くことから始まる</h1>
+        <p class="fa-byline"><span>さしし</span><time datetime="2026-03-30">2026年3月30日</time></p>
+        <p class="fa-lead">データは冷たい数字の羅列ではありません。読者がどこで悩み、どこで笑顔になったか。その『温度感』を読み取るための、さしし流のデータ向き合い術。</p>
+      </header>
+
+      <nav aria-label="目次" class="fa-contents">
+        <h2>目次</h2>
+        <ol>
+          <li><a href="#fa-scroll-rate">「読了率」を『読者の呼吸』として捉える</a></li>
+          <li><a href="#fa-research">調査は『先輩の知恵』を借りる時間</a></li>
+          <li><a href="#fa-impressions">「表示回数」に隠れた『読者の不安』を拾う</a></li>
+        </ol>
+      </nav>
+
+      <div class="fa-prose">
+        <p>ブログの解析データを見ていると、ついつい「PV数」や「収益」といった冷たい数字を追ってしまいがちですよね。</p>
+        <p>でも、最近思うんです。データって、実は読者の<strong>「心拍数」</strong>なんじゃないかって。</p>
+        <h2 id="fa-scroll-rate">「読了率」を『読者の呼吸』として捉える</h2>
+        <p>GA4でスクロール率を見るのは、効率化のためだけじゃありません。「ここで読者の足が止まったな」「ここは一気に読み飛ばされたな」と、相手の<strong>「呼吸」</strong>を感じるためです。</p>
+        <p>数字に一喜一憂するのではなく、画面の向こう側の「あなた」の表情を想像するようにしています。</p>
+        <h2 id="fa-research">調査は『先輩の知恵』を借りる時間</h2>
+        <p>「競合をパカる」なんて言葉をよく聞きますが、私は少し違う視点で見ています。先に成果を出しているサイトは、いわば<strong>「先陣を切って読者を助けている先輩」</strong>です。</p>
+        <h2 id="fa-impressions">「表示回数」に隠れた『読者の不安』を拾う</h2>
+        <p>サーチコンソールで「表示は多いけどクリックされない」クエリを見つけると、少し胸が疼きます。そこには「答えが見つからなくて迷っている」誰かがいるからです。</p>
+      </div>
+
+      <footer class="fa-end" id="fa-related">
+        <h2>ブログSEOの関連記事</h2>
+        <ul>
+          <li><a href="https://4thavenue.info/blogs/bouon-lab/" target="_blank" rel="noopener noreferrer">防音Labの運営記録 <span aria-hidden="true">↗</span></a></li>
+          <li><a href="https://4thavenue.info/blogs/cho-hamanako/" target="_blank" rel="noopener noreferrer">釣！浜名湖の運営記録 <span aria-hidden="true">↗</span></a></li>
+        </ul>
+      </footer>
+    </article>
+  </main>
+</div>
+
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=DM+Serif+Text&family=Noto+Sans+JP:wght@400;500;700&family=Noto+Serif+JP:wght@600;700&display=swap');
+
+  #fourthave-article-mockup {
+    color-scheme: light;
+    --fa-paper: #fbf7ee;
+    --fa-ink: #171717;
+    --fa-quiet: #62554e;
+    --fa-accent: #91442f;
+    --fa-divider: #eadfd3;
+    --fa-sans: 'Noto Sans JP', 'Yu Gothic', Meiryo, sans-serif;
+    --fa-serif: 'Noto Serif JP', 'Yu Mincho', 'Hiragino Mincho ProN', serif;
+    background: var(--fa-paper);
+    color: var(--fa-ink);
+    width: 100%;
+    font: 400 16px/1.9 var(--fa-sans);
+    overflow-wrap: anywhere;
+  }
+
+  #fourthave-article-mockup * { box-sizing: border-box; }
+  #fourthave-article-mockup :is(h1, h2, p, ul, ol) { margin: 0; }
+  #fourthave-article-mockup a { color: var(--fa-accent); text-underline-offset: .25em; }
+  #fourthave-article-mockup a:focus-visible { outline: 2px solid var(--fa-accent); outline-offset: 3px; }
+  #fourthave-article-mockup .fa-masthead {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 4px 20px;
+    padding: 6px clamp(16px, 5vw, 54px);
+    border-top: 4px solid var(--fa-accent);
+    border-bottom: 1px solid var(--fa-divider);
+  }
+  #fourthave-article-mockup .fa-masthead a { display: inline-flex; align-items: center; gap: 5px; min-height: 44px; }
+  #fourthave-article-mockup .fa-masthead a[href^='#'] { font-size: 13px; }
+  #fourthave-article-mockup .fa-logo {
+    color: #352a22;
+    font: 400 36px/1 'DM Serif Text', Georgia, serif;
+    letter-spacing: -.055em;
+    text-decoration: none;
+  }
+  #fourthave-article-mockup .fa-logo span { color: var(--fa-accent); margin-left: -4px; }
+  #fourthave-article-mockup .fa-page { padding: 25px clamp(0px, 4vw, 50px) 40px; }
+  #fourthave-article-mockup .fa-sheet {
+    position: relative;
+    max-width: 810px;
+    margin-inline: auto;
+    padding: clamp(18px, 5.8vw, 64px);
+    padding-block-start: clamp(15px, 3.5vw, 38px);
+    border: 1px solid var(--fa-divider);
+    background: #fff;
+  }
+  #fourthave-article-mockup .fa-breadcrumbs {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 2px 10px;
+    color: var(--fa-quiet);
+    font-size: 12px;
+  }
+  #fourthave-article-mockup .fa-breadcrumbs a { display: inline-flex; align-items: center; min-height: 44px; }
+  #fourthave-article-mockup .fa-category { color: var(--fa-accent); font-weight: 700; }
+  #fourthave-article-mockup .fa-article-head { margin-block: 13px 23px; }
+  #fourthave-article-mockup .fa-article-head::before {
+    content: '';
+    display: block;
+    width: 34px;
+    height: 3px;
+    margin-block-end: 15px;
+    background: var(--fa-accent);
+  }
+  #fourthave-article-mockup h1 { font: 700 clamp(25px, 4.8vw, 48px)/1.44 var(--fa-serif); letter-spacing: -.045em; }
+  #fourthave-article-mockup .fa-byline { display: flex; gap: 0 13px; flex-wrap: wrap; margin-block-start: 14px; color: var(--fa-quiet); font-size: 12px; }
+  #fourthave-article-mockup .fa-lead { margin-block-start: 22px; font-size: 16px; font-weight: 500; }
+  #fourthave-article-mockup .fa-contents { padding: 12px 14px 10px; border-block: 1px solid var(--fa-divider); background: #fcf8f3; }
+  #fourthave-article-mockup .fa-contents h2 { font-size: 14px; }
+  #fourthave-article-mockup .fa-contents ol { padding-inline-start: 1.5em; font-size: 13px; }
+  #fourthave-article-mockup .fa-contents a { display: inline-flex; align-items: center; min-height: 44px; }
+  #fourthave-article-mockup .fa-prose { margin-block-start: 32px; font-size: clamp(16px, 2vw, 18px); line-height: 2; }
+  #fourthave-article-mockup .fa-prose p + p { margin-block-start: 1em; }
+  #fourthave-article-mockup .fa-prose h2 {
+    margin-block: 2em .6em;
+    padding-inline-start: .65em;
+    border-inline-start: 3px solid var(--fa-accent);
+    font: 700 clamp(20px, 2.8vw, 27px)/1.55 var(--fa-serif);
+  }
+  #fourthave-article-mockup .fa-end { margin-block-start: 38px; padding-block-start: 18px; border-top: 1px solid var(--fa-divider); }
+  #fourthave-article-mockup .fa-end h2 { color: var(--fa-accent); font: 700 20px/1.55 var(--fa-serif); }
+  #fourthave-article-mockup .fa-end ul { padding-inline-start: 0; list-style: none; }
+  #fourthave-article-mockup .fa-end a { display: inline-flex; align-items: center; gap: 9px; min-height: 44px; }
+
+  @media (max-width: 560px) {
+    #fourthave-article-mockup .fa-page { padding: 0; }
+    #fourthave-article-mockup .fa-sheet { border: 0; }
+    #fourthave-article-mockup .fa-desktop-break { display: none; }
+  }
+</style>

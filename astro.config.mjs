@@ -18,6 +18,7 @@ export default defineConfig({
     react(),
     mdx(),
     sitemap({
+      filter: (url) => !/^\/blogs\/?$/.test(new URL(url).pathname),
       serialize(item) {
         // ノート個別記事のURL（/notes/YYYY/MM/wNN/...）から日付を抽出して lastmod に設定
         if (item.url.includes("/notes/") && !item.url.includes("/tag/")) {
