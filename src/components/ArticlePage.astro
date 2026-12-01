@@ -1,5 +1,6 @@
 ---
 import { render } from 'astro:content';
+import { getImage } from 'astro:assets';
 import Layout from '../layouts/Layout.astro';
 import { articleUrl, formatDate, getArticles, tagUrl, type Article } from '../lib/articles';
 import { categoryUrl, findCategory } from '../lib/categories';
@@ -27,6 +28,14 @@ const takeaway = 'takeaway' in data ? data.takeaway : undefined;
 const categoryCovers = import.meta.glob<string>('../assets/images/category-covers/*.webp', {
   eager: true, import: 'default', query: '?url',
 });
+// SNS の共有カードと構造化データの画像。cover がない記事はカテゴリの表紙を 1200px の JPG にして使う
+const categoryCoverSources = import.meta.glob<ImageMetadata>('../assets/images/category-covers/*.webp', {
+  eager: true, import: 'default',
+});
+const categoryCoverSource = category && categoryCoverSources[`../assets/images/category-covers/${category.slug}.webp`];
+const socialImage = cover ?? (categoryCoverSource
+  ? (await getImage({ src: categoryCoverSource, width: 1200, format: 'jpg' })).src
+  : undefined);
 const cardImage = (article: Article) => {
   const own = 'cover' in article.data ? article.data.cover
     : 'thumbnail' in article.data ? article.data.thumbnail : undefined;
@@ -38,7 +47,7 @@ const metadata = [
     '@context': 'https://schema.org', '@type': 'BlogPosting',
     headline: data.title, description: data.description, url,
     datePublished: data.publishDate?.toISOString(),
-    ...(cover && { image: new URL(cover, Astro.site).href }),
+    ...(socialImage && { image: new URL(socialImage, Astro.site).href }),
     author: { '@type': 'Person', name: 'さしし', url: new URL('/about/', Astro.site).href },
     publisher: { '@type': 'Organization', name: '4thave', url: Astro.site?.href },
   },
@@ -53,7 +62,7 @@ const jsonLd = JSON.stringify(metadata).replaceAll('<', '\\u003c');
 ---
 
 <Layout title={data.title} description={data.description} article canonical={href}
-  image={cover}
+  image={socialImage}
   relatedAnchor={related.length > 0 ? '#related-articles' : undefined}>
   <script slot="head" type="application/ld+json" set:html={jsonLd} />
   <div class="reading-page" style={category && `--shop-accent: ${category.accent}; --shop-tint: ${category.tint}`}>
