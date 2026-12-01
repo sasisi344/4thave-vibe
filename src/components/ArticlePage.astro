@@ -21,11 +21,24 @@ const breadcrumb = [
 ];
 const related = category ? (await getArticles()).filter(article =>
   article.data.category === category.name && articleUrl(article) !== href).slice(0, 3) : [];
+const cover = 'cover' in data ? data.cover : undefined;
+const takeaway = 'takeaway' in data ? data.takeaway : undefined;
+// 関連記事のカードの画像。記事の cover → 運営サイトの thumbnail → カテゴリの表紙の順に使う
+const categoryCovers = import.meta.glob<string>('../assets/images/category-covers/*.webp', {
+  eager: true, import: 'default', query: '?url',
+});
+const cardImage = (article: Article) => {
+  const own = 'cover' in article.data ? article.data.cover
+    : 'thumbnail' in article.data ? article.data.thumbnail : undefined;
+  const articleCategory = findCategory(article.data.category);
+  return own ?? (articleCategory && categoryCovers[`../assets/images/category-covers/${articleCategory.slug}.webp`]);
+};
 const metadata = [
   {
     '@context': 'https://schema.org', '@type': 'BlogPosting',
     headline: data.title, description: data.description, url,
     datePublished: data.publishDate?.toISOString(),
+    ...(cover && { image: new URL(cover, Astro.site).href }),
     author: { '@type': 'Person', name: 'さしし', url: new URL('/about/', Astro.site).href },
     publisher: { '@type': 'Organization', name: '4thave', url: Astro.site?.href },
   },
@@ -40,7 +53,7 @@ const jsonLd = JSON.stringify(metadata).replaceAll('<', '\\u003c');
 ---
 
 <Layout title={data.title} description={data.description} article canonical={href}
-  image={'cover' in data ? data.cover : undefined}
+  image={cover}
   relatedAnchor={related.length > 0 ? '#related-articles' : undefined}>
   <script slot="head" type="application/ld+json" set:html={jsonLd} />
   <div class="reading-page" style={category && `--shop-accent: ${category.accent}; --shop-tint: ${category.tint}`}>
@@ -68,6 +81,12 @@ const jsonLd = JSON.stringify(metadata).replaceAll('<', '\\u003c');
         </nav>
       )}
       <div class="reading-body"><Content /></div>
+      {takeaway && (
+        <aside class="reading-takeaway" aria-label="この記事のまとめ">
+          <p class="reading-takeaway__label">この記事のまとめ</p>
+          <p>{takeaway}</p>
+        </aside>
+      )}
       <footer class="reading-end">
         {data.tags.length > 0 && (
           <ul class="article-tags" aria-label="記事タグ">
@@ -77,8 +96,19 @@ const jsonLd = JSON.stringify(metadata).replaceAll('<', '\\u003c');
         {category && related.length > 0 && (
           <section class="reading-related" id="related-articles">
             <h2>{category.name}の関連記事</h2>
-            <ul>
-              {related.map(article => <li><a href={articleUrl(article)}>{article.data.title}</a></li>)}
+            <ul class="related-cards">
+              {related.map(article => {
+                const image = cardImage(article);
+                return (
+                  <li>
+                    <a class="related-card" href={articleUrl(article)}>
+                      {image && <img src={image} alt="" width="1200" height="675" loading="lazy" decoding="async" />}
+                      <span class="related-card__title">{article.data.title}</span>
+                      {article.data.publishDate && <time datetime={article.data.publishDate.toISOString()}>{formatDate(article.data.publishDate)}</time>}
+                    </a>
+                  </li>
+                );
+              })}
             </ul>
             <a href={categoryUrl(category)}>{category.name}の記事一覧</a>
           </section>

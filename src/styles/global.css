@@ -129,6 +129,21 @@ img { max-width: 100%; height: auto; }
 .reading-related h2 { margin-bottom: .85rem; color: var(--shop-accent); font-size: 1.25rem; }
 .reading-related ul { padding: 0; list-style: none; }
 .reading-related a { display: inline-flex; align-items: center; min-height: 44px; }
+/* この記事のまとめ（文だけ。画像とリンクは置かない） */
+.reading-takeaway { margin-block-start: 2.2rem; padding: .9rem 1.1rem; border-inline-start: 3px solid var(--shop-accent); background: color-mix(in srgb, var(--shop-tint) 45%, white); }
+.reading-takeaway p { margin: 0; line-height: 1.9; }
+.reading-takeaway .reading-takeaway__label { margin-bottom: .3rem; color: var(--shop-accent); font: 700 .875rem/1.6 var(--sans); }
+/* 関連記事のカード。PC は横に3枚、スマホは1枚ずつ横にスライド（次のカードを少し見せる） */
+.reading-related .related-cards { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1rem; margin: 0 0 .5rem; }
+.reading-related .related-card { display: flex; flex-direction: column; gap: .4rem; height: 100%; min-height: 0; color: inherit; text-decoration: none; }
+.related-card img { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; object-fit: cover; border: 1px solid var(--line); border-radius: 4px; background: var(--shop-tint); }
+.related-card__title { font: 700 .95rem/1.55 var(--serif); text-decoration: underline; text-decoration-color: color-mix(in srgb, var(--shop-accent) 45%, transparent); text-underline-offset: .2em; }
+.related-card:hover .related-card__title, .related-card:focus-visible .related-card__title { color: var(--shop-accent); }
+.related-card time { color: var(--quiet); font-size: .8125rem; }
+@media (max-width: 760px) {
+  .reading-related .related-cards { display: flex; gap: .75rem; overflow-x: auto; scroll-snap-type: x mandatory; overscroll-behavior-x: contain; padding-bottom: .5rem; scrollbar-width: thin; }
+  .reading-related .related-cards > li { flex: 0 0 85%; scroll-snap-align: start; }
+}
 .about-author { display: flex; align-items: flex-start; flex-wrap: wrap; gap: 1rem 1.5rem; }
 .about-author img { width: 7rem; height: 7rem; border-radius: 50%; object-fit: cover; }
 .about-author > div { flex: 1 1 15rem; }
