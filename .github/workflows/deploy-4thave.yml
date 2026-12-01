@@ -4,7 +4,23 @@ on:
   push:
     branches:
       - main
+    # 公開する記事やサイトの表示に関わるファイルが変わったときだけ deploy する（2026-12-01。.workspace/・.claude/・規約だけのコミットでは走らない）
+    # ビルドが新しいフォルダを読むようになったら、ここに足す。公開を見送るコミットはメッセージに [skip ci] を付ける
+    paths:
+      - "src/**"
+      - "public/**"
+      - "astro.config.*"
+      - "package.json"
+      - "package-lock.json"
+      - "pnpm-lock.yaml"
+      - "tsconfig.json"
+      - ".github/workflows/**"
   workflow_dispatch: # 手動で実行できるボタンも残す
+
+# 同じサイトの deploy を重ねない（実行中は止めず、待ちは最新の1件だけ残す）
+concurrency:
+  group: deploy-4thave
+  cancel-in-progress: false
 
 env:
   FORCE_JAVASCRIPT_ACTIONS_TO_NODE24: true
