@@ -7,12 +7,13 @@ interface Props {
   canonical?: string;
   article?: boolean;
   relatedAnchor?: string;
+  image?: string;
 }
 
-const { title, description = '暮らしの中の問いを、さししが綴る雑記ブログ。', canonical, article = false, relatedAnchor } = Astro.props;
+const { title, description = '暮らしの中の問いを、さししが綴る雑記ブログ。', canonical, article = false, relatedAnchor, image } = Astro.props;
 const pageUrl = canonical ? new URL(canonical, Astro.site) : Astro.url;
 const pageTitle = `${title} | 4thave`;
-const socialImage = new URL('/4thave-ogp.jpg', Astro.site);
+const socialImage = new URL(image ?? '/4thave-ogp.jpg', Astro.site);
 ---
 
 <!doctype html>

@@ -40,6 +40,7 @@ const jsonLd = JSON.stringify(metadata).replaceAll('<', '\\u003c');
 ---
 
 <Layout title={data.title} description={data.description} article canonical={href}
+  image={'cover' in data ? data.cover : undefined}
   relatedAnchor={related.length > 0 ? '#related-articles' : undefined}>
   <script slot="head" type="application/ld+json" set:html={jsonLd} />
   <div class="reading-page" style={category && `--shop-accent: ${category.accent}; --shop-tint: ${category.tint}`}>

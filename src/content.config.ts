@@ -34,6 +34,8 @@ const notes = defineCollection({
 		]),
 		description: z.string().optional(),
 		tags: z.array(z.string()).default([]),
+		// SNS共有用のサムネイル（public からのパス）。ない記事はサイト共通の OGP 画像を使う
+		cover: z.string().optional(),
 	}),
 });
 
