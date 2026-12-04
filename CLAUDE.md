@@ -17,7 +17,7 @@
 ## コンテンツ構造
 
 - `src/content/blogs/`: 高品質記事（単一著者ペルソナ）
-- `src/content/notes/`: 短文メモ・日次投稿
+- `src/content/notes/`: 日次投稿・随筆・説明記事
 - `_draft/`: 清書前のドラフト置き場
 
 ## 画像生成ルール
