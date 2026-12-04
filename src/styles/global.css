@@ -100,8 +100,8 @@ img { max-width: 100%; height: auto; }
 .reading-sheet { max-width: 51rem; margin-inline: auto; padding: clamp(1.1rem, 5.7vw, 4rem); padding-block-start: clamp(1rem, 3.4vw, 2.4rem); border: 1px solid var(--line); background: #f7f6f3; color: var(--reading-ink); }
 .breadcrumbs { display: flex; align-items: center; flex-wrap: wrap; gap: 0 .6rem; color: var(--quiet); font-size: .875rem; }
 .breadcrumbs a { display: inline-flex; align-items: center; min-height: 44px; }
-.reading-sheet h1 { text-wrap: balance; }
 .reading-header { margin-block: .55rem 1.55rem; }
+.reading-header h1 { font-size: clamp(1.75rem, 4.2vw, 2.5rem); line-height: 1.35; line-break: strict; text-wrap: balance; }
 .reading-header::before { content: ''; display: block; width: 2.1rem; height: 3px; margin-bottom: .9rem; background: var(--shop-accent); }
 .byline { display: flex; flex-wrap: wrap; gap: .2rem 1rem; margin-block: .75rem 1.15rem; color: var(--quiet); font-size: .875rem; }
 .article-lead { font-weight: 500; line-height: 1.9; }
