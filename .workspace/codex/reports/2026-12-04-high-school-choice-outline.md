@@ -20,6 +20,10 @@
 - 記事タイトルの文字サイズと行間を画面幅に合わせ、日本語の禁則処理を指定した。記事枠の左右の余白を使い、幅1,440pxと900pxのChromeで引用句までを1行目に収めた。幅390pxは3行で、横にはみ出さず左右22pxの内側余白があることを本番で確認した。
 - Astroビルドは126ページ。CSSのみを [main に反映](https://github.com/sasisi344/4thave-vibe/commit/52b4f58649940c7e2c81b93880bf7388201b28b3) し、[本番デプロイ](https://github.com/sasisi344/4thave-vibe/actions/runs/47316734870) が成功。
 
+## 公開後の原稿整理
+
+- 本番の配信成功と対象記事の表示を再確認し、元の下書き、アウトライン、清書ファイルを `.workspace/archive/2026-12/high-school-choice/` に移した。アーカイブ一覧から掲載先と原稿をたどれるようにした。
+
 | ID | 保存先 | 寸法・形式 | 手段 | 作り直し | 状態 |
 | --- | --- | --- | --- | --- | --- |
 | cover | `public/images/notes/high-school-choice-2026-12-04.jpg` | 1200×630 JPEG | 組み込みの `image_gen` | 0回 | 生成・目視確認済み |

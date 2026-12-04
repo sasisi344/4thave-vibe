@@ -18,7 +18,8 @@
 
 - `src/content/blogs/`: 高品質記事（単一著者ペルソナ）
 - `src/content/notes/`: 日次投稿・随筆・説明記事
-- `_draft/`: 清書前のドラフト置き場
+- `.workspace/draft/`: 本番公開を確認するまでの下書き・アウトライン・清書ファイル
+- `.workspace/archive/`: 本番公開を確認した記事の原稿アーカイブ
 
 ## 画像生成ルール
 
