@@ -27,3 +27,4 @@ Use case: illustration-story. Asset type: 16:9 landscape article thumbnail in th
 | 記事 | 主題 | 手段 |
 |---|---|---|
 | facebook-restriction-restart-2026-12-01 | 売店のカウンターに、開いた木の小箱（手書きの原稿・小さな写真・真鍮の鍵）と、画面の消えたスマホ | Gemini API（Antigravity-nanobana） |
+| remote-onboarding-first-week-2026-12-08 | 喫茶店のカウンターに、ノートPC・リボンを掛けた封筒と紙の束・真鍮の鍵・コーヒー | Codex 組み込み image_gen |
