@@ -8,6 +8,8 @@
 2. `.claude/post-workflow.md`（清書・公開Workflow）
 3. 本ファイル `CLAUDE.md`
 
+カテゴリ「お金のしくみ」（社会のお金の疑問。連載「金利のはなし」ほか）の記事は、書き方の正本を [お金のしくみの skill](.claude/skills/okane-no-shikumi/SKILL.md) とする。ほかのカテゴリの書き方と混ぜない。
+
 ## プロジェクト概要
 
 - **Type**: Astro Website
