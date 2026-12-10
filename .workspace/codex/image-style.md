@@ -36,6 +36,7 @@ Use case: illustration-story. Asset type: 16:9 landscape article thumbnail in th
 |---|---|---|
 | facebook-restriction-restart-2026-12-01 | 売店のカウンターに、開いた木の小箱（手書きの原稿・小さな写真・真鍮の鍵）と、画面の消えたスマホ | Gemini API（Antigravity-nanobana） |
 | remote-onboarding-first-week-2026-12-08 | 喫茶店のカウンターに、ノートPC・リボンを掛けた封筒と紙の束・真鍮の鍵・コーヒー | Codex 組み込み image_gen |
+| soundproof-room-rental-2026-12-10 | 喫茶店のカウンターに、ポップガード付きの卓上マイク・無地の木札の付いた真鍮の鍵・砂時計 | Codex 組み込み image_gen |
 | why-deposit-grows | 駅前の銀行ロビーに、通帳・小さな硬貨の山・芽の出た鉢 | Codex 組み込み image_gen |
 | why-banks-fail | 駅前の銀行ロビーに、扉の開いたほぼ空の木の金庫・崩れた硬貨の山 | Codex 組み込み image_gen |
 | deposit-insurance | 駅前の銀行ロビーに、ガラスドームで守られた通帳・小さな傘 | Codex 組み込み image_gen |
