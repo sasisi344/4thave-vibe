@@ -1,0 +1,39 @@
+---
+import { Image } from 'astro:assets';
+import { districtArtwork } from '../lib/district-artwork';
+import { districts, districtUrl } from '../lib/districts';
+---
+
+<ul class="district-cards">
+  {districts.map(district => (
+    <li>
+      <a href={districtUrl(district.slug)} style={`--shop-accent: ${district.accent}; --shop-tint: ${district.tint}`}>
+        <Image src={districtArtwork[district.slug]} alt="" width={768} widths={[320, 480, 768]}
+          sizes="(max-width: 690px) 36vw, (max-width: 1264px) 29vw, 368px" format="webp" loading="eager" />
+        <div>
+          <strong>{district.name}</strong>
+          <span class="arrow" aria-hidden="true">→</span>
+          <p>{district.summary}</p>
+        </div>
+      </a>
+    </li>
+  ))}
+</ul>
+
+<style>
+  .district-cards { padding: 0; list-style: none; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(.75rem, 2vw, 1.5rem); }
+  a { display: block; height: 100%; overflow: hidden; border: 1px solid var(--line); border-radius: 5px; background: var(--shop-tint); color: var(--ink); text-decoration: none; }
+  a:hover { border-color: var(--shop-accent); }
+  a:hover strong { text-decoration: underline; }
+  img { display: block; width: 100%; aspect-ratio: 16 / 9; object-fit: cover; }
+  a div { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: .3rem 1rem; padding: .9rem 1rem 1.05rem; border-top: 3px solid var(--shop-accent); }
+  strong { font: 700 clamp(1.05rem, 2vw, 1.35rem)/1.45 var(--serif); }
+  .arrow { align-self: center; color: var(--shop-accent); }
+  p { grid-column: 1 / -1; color: var(--quiet); font-size: .85rem; }
+  @media (width <= 690px) {
+    .district-cards { grid-template-columns: 1fr; }
+    a { display: grid; grid-template-columns: 40% minmax(0, 1fr); }
+    img { height: 100%; min-height: 6rem; }
+    a div { align-content: center; border-top: 0; border-left: 3px solid var(--shop-accent); padding-inline: .7rem; }
+  }
+</style>

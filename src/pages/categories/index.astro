@@ -1,22 +1,25 @@
 ---
-import { Image } from 'astro:assets';
-import categoryCover from '../../assets/images/category-street-cover.png';
 import Layout from '../../layouts/Layout.astro';
 import CategoryShops from '../../components/CategoryShops.astro';
+import DistrictCards from '../../components/DistrictCards.astro';
 ---
 
-<Layout title="カテゴリ一覧" description="4番街に並ぶ6つの店をのぞいて、気になるテーマの記事を探せます。" canonical="/categories/">
+<Layout title="カテゴリ一覧" description="駅前オフィス街・商店街・住宅街と、4thaveの記事カテゴリから気になる記事を探せます。" canonical="/categories/">
   <header class="category-header">
     <div class="site-width">
       <nav class="breadcrumbs" aria-label="パンくず"><a href="/">ホーム</a><span aria-hidden="true">›</span><span aria-current="page">カテゴリ一覧</span></nav>
       <h1>4番街を歩く</h1>
-      <p>カテゴリは、4番街に並ぶ小さなお店。気になる店から記事を探せます。</p>
-      <figure class="category-cover">
-        <Image src={categoryCover} alt="小さな事務所、工作室、新聞売店、喫茶店、科学展示室、古書店が並ぶ4番街のイラスト"
-          width={1152} widths={[480, 768, 1152]} sizes="(max-width: 320px) calc(100vw - 2rem), (max-width: 1120px) 90vw, (max-width: 1264px) calc(100vw - 7rem), 1152px"
-          format="webp" loading="eager" fetchpriority="high" />
-      </figure>
+      <p>気になる街区や記事のカテゴリから探せます。</p>
     </div>
   </header>
-  <div class="site-width section-space"><CategoryShops /></div>
+  <section class="site-width section-space" aria-labelledby="districts-title">
+    <div class="section-heading"><h2 id="districts-title">街区</h2></div>
+    <DistrictCards />
+  </section>
+  <section class="section-line" aria-labelledby="categories-title">
+    <div class="site-width section-space">
+      <div class="section-heading"><h2 id="categories-title">記事カテゴリ</h2></div>
+      <CategoryShops />
+    </div>
+  </section>
 </Layout>

@@ -20,8 +20,16 @@ const breadcrumb = [
     : { name: '記事一覧', item: new URL('/notes/', Astro.site).href },
   { name: data.title, item: url },
 ];
-const related = category ? (await getArticles()).filter(article =>
-  article.data.category === category.name && articleUrl(article) !== href).slice(0, 3) : [];
+const articles = category ? await getArticles() : [];
+const related = articles.filter(article => article.data.category === category?.name && articleUrl(article) !== href).slice(0, 3);
+const series = entry.collection === 'notes' && entry.data.series === '金利のはなし'
+  ? articles.filter(article => article.collection === 'notes')
+    .filter(article => article.data.series === '金利のはなし' && article.data.seriesOrder !== undefined)
+    .sort((a, b) => (a.data.seriesOrder ?? 0) - (b.data.seriesOrder ?? 0))
+  : [];
+const seriesIndex = series.findIndex(article => articleUrl(article) === href);
+const previous = seriesIndex > 0 ? series[seriesIndex - 1] : undefined;
+const next = seriesIndex >= 0 ? series[seriesIndex + 1] : undefined;
 const cover = 'cover' in data ? data.cover : undefined;
 const takeaway = 'takeaway' in data ? data.takeaway : undefined;
 // 関連記事のカードの画像。記事の cover → 運営サイトの thumbnail → カテゴリの表紙の順に使う
@@ -97,6 +105,15 @@ const jsonLd = JSON.stringify(metadata).replaceAll('<', '\\u003c');
         </aside>
       )}
       <footer class="reading-end">
+        {seriesIndex >= 0 && (
+          <nav class="series-navigation" aria-label="金利のはなしの連載ナビゲーション">
+            <a href="/districts/office/#kinri-no-hanashi">「金利のはなし」全{series.length}話の目次</a>
+            <ul>
+              {previous && <li><a rel="prev" href={articleUrl(previous)}>前の話　{previous.data.title}</a></li>}
+              {next && <li><a rel="next" href={articleUrl(next)}>次の話　{next.data.title}</a></li>}
+            </ul>
+          </nav>
+        )}
         {data.tags.length > 0 && (
           <ul class="article-tags" aria-label="記事タグ">
             {data.tags.map(tag => <li><a href={tagUrl(tag)}>#{tag}</a></li>)}
@@ -126,3 +143,10 @@ const jsonLd = JSON.stringify(metadata).replaceAll('<', '\\u003c');
     </article>
   </div>
 </Layout>
+
+<style>
+  .series-navigation { margin-block: 1.25rem; padding: .6rem .9rem; border-block: 1px solid var(--line); background: var(--shop-tint); }
+  .series-navigation a { display: inline-flex; align-items: center; min-height: 44px; }
+  .series-navigation > a { font-weight: 700; }
+  .series-navigation ul { list-style: none; padding: 0; }
+</style>

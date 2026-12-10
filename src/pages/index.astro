@@ -1,7 +1,6 @@
 ---
-import heroPicture from '../assets/images/fourth-avenue.jpg';
 import Layout from '../layouts/Layout.astro';
-import CategoryShops from '../components/CategoryShops.astro';
+import DistrictCards from '../components/DistrictCards.astro';
 import ArticleList from '../components/ArticleList.astro';
 import { getArticles } from '../lib/articles';
 
@@ -11,21 +10,15 @@ const latest = articles.filter(article => article.data.publishDate).slice(0, 4);
 
 <Layout title="4番街の雑記帖" description="日々の小さな疑問から、季節や人生の節目に出会う問いまで。調べたこと、試したことを、さししが綴る雑記ブログです。">
   <section class="hero">
-    <div class="site-width hero-grid">
-      <div>
-        <p class="hero-label">4番街の雑記帖</p>
-        <h1>暮らしの中の<br />「なぜ？」を訪ねる。</h1>
-        <p>日々の小さな疑問から、季節や人生の節目に出会う問いまで。調べたこと、試したことを、さししが綴ります。</p>
-        <a class="primary-link" href="#categories">カテゴリをのぞく</a>
-      </div>
-      <figure class="hero-picture">
-        <img src={heroPicture.src} width={heroPicture.width} height={heroPicture.height} alt="本屋や喫茶店が並ぶ、午後の小さな商店街の手描きイラスト" fetchpriority="high" />
-      </figure>
+    <div class="site-width">
+      <p class="hero-label">4番街の雑記帖</p>
+      <h1>暮らしの中の「なぜ？」を訪ねる。</h1>
+      <p>会社のこと、買いもののこと、家での暮らし。日々の問いを、架空の街「4番街」を歩きながら探せる雑記帖です。</p>
     </div>
   </section>
   <section class="site-width section-space" id="categories">
     <div class="section-heading"><h2>4番街を歩く</h2><a href="/categories/">カテゴリ一覧</a></div>
-    <CategoryShops />
+    <DistrictCards />
   </section>
   <section class="section-line" id="home-articles" aria-labelledby="home-articles-title">
     <div class="site-width section-space">

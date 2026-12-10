@@ -1,6 +1,7 @@
 import { defineCollection, z } from 'astro:content';
 import { glob } from 'astro/loaders';
 import { categories } from './lib/categories';
+import { districtSlugs } from './lib/districts';
 
 const [firstCategory, ...otherCategories] = categories;
 
@@ -11,6 +12,7 @@ const blogs = defineCollection({
 		url: z.string().url(),
 		description: z.string(),
 		category: z.string(),
+		district: z.enum(districtSlugs).optional(),
 		thumbnail: z.string().optional(),
 		tags: z.array(z.string()).default([]),
 		publishDate: z.date().optional(),
@@ -32,6 +34,10 @@ const notes = defineCollection({
 			'Knowledge',
 			'Jurnal',
 		]),
+		district: z.enum(districtSlugs).optional(),
+		series: z.string().optional(),
+		seriesOrder: z.number().int().positive().optional(),
+		nextQuestion: z.string().optional(),
 		description: z.string().optional(),
 		tags: z.array(z.string()).default([]),
 		// SNS共有用のサムネイル（public からのパス）。ない記事はサイト共通の OGP 画像を使う
